@@ -1,0 +1,13 @@
+torch
+torchvision
+numpy
+pillow
+opencv-python
+albumentations
+matplotlib
+scikit-learn
+tqdm
+pyyaml
+jupyter
+ipykernel
+segmentation-models-pytorch
