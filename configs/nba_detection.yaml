@@ -1,0 +1,70 @@
+project:
+  name: nba-object-detection
+  task: object_detection
+
+# 5 classes (le fond n'est pas une classe en détection : absence de boîte).
+# Sujet : 5–10 classes, ≥ 30 exemples par classe, ≥ 150 images.
+classes:
+  - id: 0
+    name: player
+    label: joueur
+    color: [230, 25, 75]
+  - id: 1
+    name: court
+    label: parquet
+    color: [210, 160, 90]
+  - id: 2
+    name: stands
+    label: gradins
+    color: [0, 130, 200]
+  - id: 3
+    name: basket
+    label: panier
+    color: [245, 130, 48]
+  - id: 4
+    name: advertising
+    label: publicite
+    color: [60, 180, 75]
+
+dataset:
+  min_images: 150
+  min_examples_per_class: 30
+  raw_images: data/raw/images
+  # Annotations sources (export LabelImg / CVAT / Roboflow), optionnel.
+  annotations_dir: data/annotations
+  # Format des labels dans les splits : YOLO
+  # une ligne par boîte : class_id x_center y_center width height (normalisés 0–1)
+  label_format: yolo
+  splits:
+    train: data/splits/train
+    val: data/splits/val
+    test: data/splits/test
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  image_extensions: [".jpg", ".jpeg", ".png"]
+  label_extension: ".txt"
+
+# À fixer dans le notebook d'entraînement, puis à justifier dans le rapport.
+model:
+  architecture: null   # ex. faster_rcnn, retinanet, yolov8
+  backbone: null       # ex. resnet50, efficientnet
+  pretrained: true     # finetuning exigé par le sujet
+  input_size: [640, 640]
+  num_classes: 5
+  score_threshold: 0.5
+  nms_iou_threshold: 0.5
+
+training:
+  epochs: null
+  batch_size: null
+  learning_rate: null
+  optimizer: null
+  # Augmentations classiques : flip, scale, color jitter (sans casser les boîtes)
+
+evaluation:
+  # Métriques adaptées à la détection d'objets.
+  metrics: [mAP_50, mAP_50_95, precision, recall]
+  iou_thresholds: [0.5, 0.75]
+  checkpoint: models/checkpoints/best.pt

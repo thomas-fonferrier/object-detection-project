@@ -1,38 +1,63 @@
 # Jeu de données
 
-Images de matchs NBA, segmentation sémantique.
+Images de matchs NBA, détection d'objets (boîtes englobantes).
 
-## Contrat d'annotation
+## Classes
 
-- Une image dans `raw/images/` a un masque de même radical dans `annotations/masks/`.
-- Exemple : `raw/images/0001.jpg` ↔ `annotations/masks/0001.png`.
-- Le masque est un PNG à un canal. La valeur de chaque pixel est l'identifiant de classe (0 à 5), pas une couleur.
-- Les couleurs du fichier `configs/nba_segmentation.yaml` servent seulement à l'affichage.
+Pas de classe « fond » : un objet absent = aucune boîte.
 
 | Id | Classe |
 |----|--------|
-| 0 | fond |
-| 1 | joueur |
-| 2 | parquet |
-| 3 | gradins |
-| 4 | panier |
-| 5 | publicité |
+| 0 | joueur |
+| 1 | parquet |
+| 2 | gradins |
+| 3 | panier |
+| 4 | publicité |
+
+## Contrat d'annotation
+
+- Une image dans `raw/images/` a un fichier label de même radical dans le split correspondant.
+- Exemple : `splits/train/images/0001.jpg` ↔ `splits/train/labels/0001.txt`.
+- Format YOLO : une ligne par boîte, coordonnées normalisées dans `[0, 1]` :
+
+```text
+class_id x_center y_center width height
+```
+
+Exemple (deux joueurs et un panier) :
+
+```text
+0 0.42 0.55 0.08 0.22
+0 0.61 0.53 0.07 0.20
+3 0.88 0.35 0.10 0.28
+```
+
+- Les fichiers dans `annotations/` peuvent accueillir un export brut (COCO JSON, VOC XML, etc.) avant conversion vers les `.txt` YOLO des splits.
+- Les couleurs du fichier `configs/nba_detection.yaml` servent seulement à l'affichage.
+
+## Conseils d'annotation
+
+- **joueur** : une boîte par joueur visible (corps entier si possible).
+- **parquet** : une boîte englobant la zone de terrain visible.
+- **gradins** : une ou plusieurs boîtes pour les tribunes.
+- **panier** : planche + cercle + montant visible.
+- **publicité** : une boîte par panneau / bandeau distinct.
 
 ## Volume (consigne du sujet)
 
 - Au moins 150 images.
-- Au moins 30 images où chaque classe d'intérêt (ids 1 à 5) est présente.
+- Au moins 30 images où chaque classe apparaît (au moins une boîte).
 
 ## Répartition
 
-Après annotation, copier chaque paire image / masque dans un seul des trois dossiers :
+Après annotation, placer chaque paire image / label dans un seul split :
 
 - `splits/train/` — entraînement
 - `splits/val/` — validation (choix du meilleur modèle et des hyperparamètres)
 - `splits/test/` — test, utilisé seulement dans le notebook d'évaluation
 
-Parts indicatives : 70 % / 15 % / 15 %. Chaque dossier de split contient `images/` et `masks/`.
+Parts indicatives : 70 % / 15 % / 15 %.
 
 ## Archive de rendu
 
-Archiver `raw/`, `annotations/` et `splits/` (images et masques). Si l'archive dépasse 512 Mo, la déposer sur un service de partage sans date d'expiration, comme indiqué dans le sujet.
+Archiver `raw/`, `annotations/` et `splits/` (images et labels). Si l'archive dépasse 512 Mo, la déposer sur un service de partage sans date d'expiration, comme indiqué dans le sujet.

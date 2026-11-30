@@ -10,4 +10,7 @@ tqdm
 pyyaml
 jupyter
 ipykernel
-segmentation-models-pytorch
+yt-dlp
+# Optionnel selon l'architecture choisie :
+# ultralytics          # YOLO
+# pycocotools          # évaluation COCO / mAP

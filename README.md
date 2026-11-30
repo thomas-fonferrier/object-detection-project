@@ -1,21 +1,20 @@
-# Segmentation sémantique — images de matchs NBA
+# Détection d'objets — images de matchs NBA
 
 Projet SISE, Deep Learning for Computer Vision 2026/2027.
 
-Segmenter pixel à pixel des images de match : joueurs, parquet, gradins, panier et panneaux publicitaires. L'architecture est un CNN existant, adapté par finetuning sur ce jeu.
+Détecter, par boîtes englobantes, les éléments d'un match : joueurs, parquet, gradins, panier et panneaux publicitaires. L'architecture est un CNN existant, adapté par finetuning sur ce jeu.
 
 ## Classes
 
 | Id | Nom | Rôle |
 |----|-----|------|
-| 0 | fond | pixels hors des cinq classes |
-| 1 | joueur | joueurs sur le terrain |
-| 2 | parquet | surface du terrain |
-| 3 | gradins | tribunes et spectateurs |
-| 4 | panier | cercle, planche et structure du panier |
-| 5 | publicité | panneaux et affichages publicitaires |
+| 0 | joueur | joueurs sur le terrain |
+| 1 | parquet | surface du terrain |
+| 2 | gradins | tribunes et spectateurs |
+| 3 | panier | cercle, planche et structure |
+| 4 | publicité | panneaux et affichages |
 
-Les couleurs d'affichage et les chemins sont dans `configs/nba_segmentation.yaml`.
+Pas de classe fond : en détection, le fond correspond à l'absence de boîte. Détail dans `configs/nba_detection.yaml`.
 
 ## Arborescence
 
@@ -25,14 +24,14 @@ Les couleurs d'affichage et les chemins sont dans `configs/nba_segmentation.yaml
 ├── README.md
 ├── requirements.txt
 ├── configs/
-│   └── nba_segmentation.yaml    # classes, splits, hyperparamètres
+│   └── nba_detection.yaml       # classes, splits, hyperparamètres
 ├── data/
 │   ├── raw/images/              # images originales
-│   ├── annotations/masks/       # masques (id de classe par pixel)
+│   ├── annotations/             # exports bruts (COCO, VOC, …) optionnels
 │   └── splits/
-│       ├── train/{images,masks}
-│       ├── val/{images,masks}
-│       └── test/{images,masks}
+│       ├── train/{images,labels}
+│       ├── val/{images,labels}
+│       └── test/{images,labels}
 ├── notebooks/
 │   ├── 01_entrainement.ipynb    # finetuning sur train, suivi sur val
 │   └── 02_evaluation.ipynb      # meilleur modèle sur le test
@@ -41,16 +40,18 @@ Les couleurs d'affichage et les chemins sont dans `configs/nba_segmentation.yaml
 ├── models/checkpoints/          # poids du meilleur modèle
 ├── outputs/
 │   ├── figures/qualitatif/      # réussites et erreurs pour le rapport
-│   ├── metrics/                 # mIoU, Dice, accuracy
+│   ├── metrics/                 # mAP, précision, rappel
 │   └── logs/
 └── report/                      # rapport PDF, 10 pages maximum
 ```
+
+Labels YOLO : un `.txt` par image, une ligne `class_id x_center y_center width height` (normalisé) par boîte. Voir `data/README.md`.
 
 ## Livrables du sujet
 
 - `notebooks/01_entrainement.ipynb` : entraînement ou adaptation du modèle.
 - `notebooks/02_evaluation.ipynb` : évaluation du meilleur modèle sur le jeu de test.
-- `report/` : rapport PDF (10 pages maximum) — architecture, hyperparamètres et leurs justifications, résultats quantitatifs du finetuning, résultats qualitatifs (cas réussis et erreurs courantes).
+- `report/` : rapport PDF (10 pages maximum) — architecture, hyperparamètres et leurs justifications, résultats quantitatifs du finetuning (mAP), résultats qualitatifs (cas réussis et erreurs courantes).
 - Archive des images et des annotations. Au-delà de 512 Mo, lien de partage sans expiration (idem pour les poids si besoin).
 
 ## Installation

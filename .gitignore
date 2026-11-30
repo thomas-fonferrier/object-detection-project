@@ -6,12 +6,13 @@ venv/
 .env
 .DS_Store
 
-# Images, masques et poids : trop volumineux pour git.
+# Images, labels et poids : trop volumineux pour git.
 # Le sujet prévoit une archive séparée (ou un lien de partage si > 512 Mo).
 data/raw/images/*
-data/annotations/masks/*
+data/annotations/*
+!data/annotations/.gitkeep
 data/splits/**/images/*
-data/splits/**/masks/*
+data/splits/**/labels/*
 !data/**/.gitkeep
 
 models/checkpoints/*
