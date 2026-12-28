@@ -37,7 +37,7 @@ Exemple (deux joueurs et un panier) :
 
 ## Conseils d'annotation
 
-- **joueur** : une boîte par joueur visible (corps entier si possible).
+- **joueur** : une boîte par joueur présent sur le terrain (corps entier si possible). Ne pas annoter les arbitres, les joueurs sur le banc, les entraîneurs ni le public.
 - **parquet** : une boîte englobant la zone de terrain visible.
 - **gradins** : une ou plusieurs boîtes pour les tribunes.
 - **panier** : planche + cercle + montant visible.
@@ -57,6 +57,21 @@ Après annotation, placer chaque paire image / label dans un seul split :
 - `splits/test/` — test, utilisé seulement dans le notebook d'évaluation
 
 Parts indicatives : 70 % / 15 % / 15 %.
+
+La répartition se fait par vidéo entière, pour qu'aucune vidéo ne soit dans deux splits :
+
+```powershell
+python scripts/make_splits.py data/annotations/export_final_corrige.zip --images data/annotations/lot_210/images
+```
+
+| Split | Vidéos | Images | joueur | parquet | gradins | panier | publicité |
+|-------|--------|--------|--------|---------|---------|--------|-----------|
+| train | 10 | 138 | 1129 | 138 | 239 | 120 | 292 |
+| val | 2 | 29 | 256 | 29 | 51 | 26 | 60 |
+| test | 2 | 30 | 251 | 30 | 53 | 26 | 63 |
+| total | 14 | 197 | 1636 | 197 | 343 | 172 | 415 |
+
+Les cinq dernières colonnes comptent des boîtes. 13 images du lot de 210 ont été écartées (`annotations/lot_210/images_ecartees.txt`).
 
 ## Archive de rendu
 

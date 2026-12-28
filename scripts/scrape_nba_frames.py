@@ -77,7 +77,8 @@ def download_video(url: str, tmp_dir: Path) -> Path | None:
 
     outtmpl = str(tmp_dir / "%(id)s.%(ext)s")
     ydl_opts = {
-        "format": "best[height<=720][ext=mp4]/best[height<=720]/best",
+        # vidéo seule (le son est inutile, YouTube ne le fournit plus dans le même fichier), H.264 pour OpenCV
+        "format": "bestvideo[height<=720][vcodec^=avc1]/bestvideo[height<=720]/best[height<=720]/best",
         "outtmpl": outtmpl,
         "quiet": True,
         "no_warnings": True,
