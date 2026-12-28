@@ -11,6 +11,7 @@ pyyaml
 jupyter
 ipykernel
 yt-dlp
+ultralytics            # pré-annotation des joueurs (scripts/preannotate_players.py)
+transformers           # pré-annotation de la scène (scripts/preannotate_scene.py)
 # Optionnel selon l'architecture choisie :
-# ultralytics          # YOLO
 # pycocotools          # évaluation COCO / mAP
