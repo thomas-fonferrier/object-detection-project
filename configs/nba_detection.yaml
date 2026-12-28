@@ -48,8 +48,8 @@ dataset:
 
 # À fixer dans le notebook d'entraînement, puis à justifier dans le rapport.
 model:
-  architecture: null   # ex. faster_rcnn, retinanet, yolov8
-  backbone: null       # ex. resnet50, efficientnet
+  architecture: "yolov8"   
+  backbone: "resnet50"
   pretrained: true     # finetuning exigé par le sujet
   input_size: [640, 640]
   num_classes: 5
@@ -57,10 +57,10 @@ model:
   nms_iou_threshold: 0.5
 
 training:
-  epochs: null
-  batch_size: null
-  learning_rate: null
-  optimizer: null
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: "Adam"
   # Augmentations classiques : flip, scale, color jitter (sans casser les boîtes)
 
 evaluation:

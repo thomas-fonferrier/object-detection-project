@@ -1,0 +1,12 @@
+# Fichier attendu par Ultralytics YOLO.
+# Les labels sont cherchés en remplaçant /images/ par /labels/.
+path: data
+train: splits/train/images
+val: splits/val/images
+
+names:
+  0: joueur
+  1: parquet
+  2: gradins
+  3: panier
+  4: publicite

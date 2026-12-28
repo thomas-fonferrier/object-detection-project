@@ -13,6 +13,7 @@ data/annotations/*
 !data/annotations/.gitkeep
 data/splits/**/images/*
 data/splits/**/labels/*
+data/splits/**/*.cache
 !data/**/.gitkeep
 
 models/checkpoints/*
@@ -23,3 +24,6 @@ models/checkpoints/*
 
 outputs/logs/*
 !outputs/logs/.gitkeep
+runs/
+yolov8*.pt
+yolo11*.pt
